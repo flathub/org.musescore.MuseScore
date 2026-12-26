@@ -91,6 +91,8 @@ modules:
       - -DCMAKE_BUILD_TYPE=RelWithDebInfo
       - -DMUSE_APP_BUILD_MODE=release
       - -DMUSE_ENABLE_UNIT_TESTS=OFF
+      # Updates are handled by Flatpak
+      - -DMUSE_MODULE_UPDATE=OFF
       - -DMUSE_MODULE_VST=ON
       - -DMUSE_MODULE_VST_VST3_SDK_PATH=../vst3sdk
       - -DMUSE_MODULE_NETWORK_WEBSOCKET=ON
