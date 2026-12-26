@@ -49,7 +49,6 @@ modules:
   - name: mnxdom
     buildsystem: cmake-ninja
     config-opts:
-      - -DMNX_W3C_SOURCE=mnx_w3c
       - -DBUILD_SHARED_LIBS=ON
       - -DUSE_SYSTEM_NLOHMANN_JSON=ON
       - -DUSE_SYSTEM_JSON_SCHEMA_VALIDATOR=ON
@@ -57,24 +56,9 @@ modules:
     sources:
       - type: git
         url: https://github.com/rpatters1/mnxdom.git
-        commit: e7c947bf768caccf315426dcae0dfac02caf738b
-      - type: git
-        url: https://github.com/w3c/mnx.git
-        commit: aedba3a3740ffbb6ae9befa2ef0bb3e0226e5f7c
-        dest: mnx_w3c
+        tag: v3.0.1
+        commit: 488aa8757ec602c20ff8cf599a2c6857339d8e93
     modules:
-      - name: xxd
-        buildsystem: simple
-        build-commands:
-          - make
-          - install -Dm755 tinyxxd "${FLATPAK_DEST}/bin/xxd"
-        cleanup:
-          - '*'
-        sources:
-          - type: git
-            url: https://github.com/xyproto/tinyxxd/
-            tag: v1.3.16
-            commit: 2d693356bc7a9c655abb6c1dd1f1ace40ebb918d
       - name: nlohmann-json
         buildsystem: cmake-ninja
         config-opts:
@@ -97,8 +81,8 @@ modules:
         sources:
           - type: git
             url: https://github.com/pboettch/json-schema-validator/
-            commit: c780404a84dd9ba978ba26bc58d17cb43fa7bc80
-            tag: '2.4.0'
+            tag: '2.4.1'
+            commit: 9abddfa905bb4889cc4ae55f87adcaa71dd3bc23
 
   - name: musescore
     buildsystem: cmake-ninja
@@ -134,7 +118,7 @@ modules:
         options:
           - --directory=vst3sdk
       - type: archive
-        url: https://github.com/musescore/MuseScore/archive/refs/tags/v4.7.5.tar.gz
-        sha256: b9db52e139e925adfc56e3ab59244f44da4db7e5e133d5084c5da5dfc3dfb9d1
+        url: https://github.com/musescore/MuseScore/archive/refs/tags/v4.7.8.tar.gz
+        sha256: ede80e09ec50cb4f4d23e2bdb04371a15ebd43c450400e9f907d0da858afe3f2
       - type: patch
         path: patches/musescore-appdata.patch
